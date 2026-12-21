@@ -165,8 +165,16 @@ for filename, caption in script_shots:
     add_screenshot(filename, caption, width=6.4)
 
 subheading("2. Tangkap Layar Hasil Tampilan Web")
-add_screenshot("percobaan4.png", "Gambar 5. Hasil perubahan pesan pada event input")
-add_screenshot("percobaan5.png", "Gambar 6. Daftar nama yang dapat ditambah dan dihapus")
+result_shots = [
+    ("index.png", "Gambar 6. Halaman utama navigasi praktikum"),
+    ("percobaan1.png", "Gambar 7. Hasil Percobaan 1 - Function"),
+    ("percobaan2.png", "Gambar 8. Hasil Percobaan 2 - Perhitungan Luas"),
+    ("percobaan3.png", "Gambar 9. Hasil Percobaan 3 - Manipulasi DOM"),
+    ("percobaan4.png", "Gambar 10. Hasil Percobaan 4 - Event Input"),
+    ("percobaan5.png", "Gambar 11. Hasil Percobaan 5 - Tambah dan Hapus Elemen"),
+]
+for filename, caption in result_shots:
+    add_screenshot(filename, caption, width=6.4)
 
 subheading("3. Analisa")
 subheading("Analisa Skrip")
@@ -286,8 +294,12 @@ for file, caption in [
 
 story.append(Paragraph("2. Tangkap Layar Hasil Tampilan Web", styles["Sub"]))
 for file, caption in [
-    ("percobaan4.png", "Gambar 5. Hasil Event Input"),
-    ("percobaan5.png", "Gambar 6. Daftar Elemen Dinamis"),
+    ("index.png", "Gambar 6. Halaman Utama Navigasi Praktikum"),
+    ("percobaan1.png", "Gambar 7. Hasil Percobaan 1 - Function"),
+    ("percobaan2.png", "Gambar 8. Hasil Percobaan 2 - Perhitungan Luas"),
+    ("percobaan3.png", "Gambar 9. Hasil Percobaan 3 - Manipulasi DOM"),
+    ("percobaan4.png", "Gambar 10. Hasil Percobaan 4 - Event Input"),
+    ("percobaan5.png", "Gambar 11. Hasil Percobaan 5 - Tambah dan Hapus Elemen"),
 ]:
     path = SHOTS / file
     if path.exists():
