@@ -90,11 +90,6 @@ def keep_table_rows(table):
         trPr.append(cantSplit)
 
 # Cover
-if LOGO.exists():
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.add_run().add_picture(str(LOGO), width=Inches(1.25))
-
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = p.add_run('LAPORAN PRAKTIKUM MODUL 7\n')
@@ -104,13 +99,20 @@ r = p.add_run('"JavaScript Function, DOM, dan Event"')
 r.bold = True
 r.font.size = Pt(16)
 
+if LOGO.exists():
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(18)
+    p.paragraph_format.space_after = Pt(6)
+    p.add_run().add_picture(str(LOGO), width=Inches(2.55))
+
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-p.paragraph_format.space_before = Pt(24)
+p.paragraph_format.space_before = Pt(14)
 p.add_run("Disusun Oleh:\n").bold = True
-p.add_run("MUHAMMAD REIFAN HARDIANSYAH - 0110226165\n")
+p.add_run("MUHAMMAD REIFAN HARDIANSYAH - 0110226165\n").bold = True
 p.add_run("Jadwal Kamis, 13.00 - 15.30\n")
-p.paragraph_format.space_before = Pt(18)
+p.paragraph_format.space_before = Pt(12)
 
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -222,13 +224,14 @@ styles.add(ParagraphStyle(name="Sub", parent=styles["Heading2"], fontName="Helve
 body = ParagraphStyle(name="Body", parent=styles["BodyText"], fontName="Helvetica", fontSize=9.5, leading=13, spaceAfter=5)
 
 story = []
-if LOGO.exists():
-    story.append(Image(str(LOGO), width=75, height=75))
-    story[-1].hAlign = "CENTER"
-story.append(Spacer(1, 10))
 story.append(Paragraph("LAPORAN PRAKTIKUM MODUL 7", styles["CenterTitle"]))
 story.append(Paragraph('"JavaScript Function, DOM, dan Event"', styles["CenterTitle"]))
 story.append(Spacer(1, 24))
+if LOGO.exists():
+    logo = Image(str(LOGO), width=168, height=168)
+    logo.hAlign = "CENTER"
+    story.append(logo)
+story.append(Spacer(1, 18))
 story.append(Paragraph("Disusun Oleh:", styles["Cover"]))
 story.append(Paragraph("MUHAMMAD REIFAN HARDIANSYAH - 0110226165", styles["Cover"]))
 story.append(Paragraph("Jadwal Kamis, 13.00 - 15.30", styles["Cover"]))
