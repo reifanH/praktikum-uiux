@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kenali alpukat, manfaatnya, dan pilihan varietasnya.">
+    <title>Alpukat | Buah Sehat Setiap Hari</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #f7f6ef;
+            color: #26352a;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 18px 8%;
+            background-color: #ffffff;
+            color: #315b3b;
+            font-weight: bold;
+        }
+
+        main {
+            width: 84%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 48px 0;
+        }
+
+        .hero img {
+            width: 42%;
+            border-radius: 12px;
+        }
+
+        h1, h2 {
+            color: #315b3b;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 6px;
+            background-color: #477a4f;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        section {
+            margin: 24px 0;
+            padding: 24px;
+            border-radius: 10px;
+            background-color: #ffffff;
+        }
+
+        .benefits, .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .benefit {
+            flex: 1;
+            min-width: 180px;
+            padding: 16px;
+            border-radius: 8px;
+            background-color: #eef4e9;
+        }
+
+        .gallery img {
+            width: calc(25% - 12px);
+            min-width: 150px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .price {
+            text-align: center;
+            background-color: #eaf1e4;
+        }
+
+        .price strong {
+            color: #315b3b;
+            font-size: 28px;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #315b3b;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                width: 90%;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 28px 0;
+            }
+
+            .hero img {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .gallery img {
+                width: calc(50% - 8px);
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>Alpukat Kita</header>
+    <main>
+        <div class="hero">
+            <div>
+                <h1>Alpukat, enak dan penuh manfaat</h1>
+                <p>Buah dengan tekstur lembut yang cocok dinikmati langsung atau diolah menjadi jus.</p>
+                <a class="button" href="#manfaat">Kenali manfaatnya</a>
+            </div>
+            <img src="images/alpukat.jpg" alt="Buah alpukat segar">
+        </div>
+
+        <section>
+            <h2>Tentang alpukat</h2>
+            <p>Alpukat (Persea americana) berasal dari kawasan Amerika Tengah. Buah ini dikenal dengan daging buah yang lembut dan dapat dinikmati dalam berbagai hidangan. Pohonnya dapat tumbuh tinggi dengan daun berukuran panjang.</p>
+        </section>
+
+        <section id="manfaat">
+            <h2>Kandungan yang bermanfaat</h2>
+            <div class="benefits">
+                <div class="benefit"><strong>Vitamin E</strong><br>Berperan sebagai antioksidan.</div>
+                <div class="benefit"><strong>Vitamin K</strong><br>Mendukung kesehatan tulang.</div>
+                <div class="benefit"><strong>Vitamin B5</strong><br>Membantu tubuh mengolah energi.</div>
+                <div class="benefit"><strong>Vitamin B6</strong><br>Mendukung fungsi tubuh sehari-hari.</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Pilihan varietas</h2>
+            <div class="gallery">
+                <img src="images/alpukat_miki.png" alt="Alpukat varietas Miki">
+                <img src="images/alpukat_mentega.png" alt="Alpukat varietas Mentega">
+                <img src="images/alpukat_kendil.png" alt="Alpukat varietas Kendil">
+                <img src="images/alpukat_aligator.png" alt="Alpukat varietas Aligator">
+            </div>
+        </section>
+
+        <section class="price" id="promo">
+            <h2>Penawaran spesial</h2>
+            <p>Alpukat pilihan, 1 kg</p>
+            <p><del>Rp35.000</del> &nbsp; <strong>Rp25.000</strong></p>
+            <p>Pembayaran COD tersedia untuk wilayah Jakarta, Bekasi, dan Depok.</p>
+        </section>
+    </main>
+    <footer>Alpukat Kita - pilihan segar untuk hari ini</footer>
+</body>
+</html>
