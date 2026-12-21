@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Praktikum</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: lightblue;
+        }
+
+        .wrapper {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 15px;
+            background-color: lightgreen;
+            border: 1px solid black;
+        }
+
+        header img {
+            vertical-align: middle;
+        }
+
+        nav {
+            padding: 10px 15px;
+            background-color: wheat;
+            border: 1px solid black;
+        }
+
+        nav a {
+            margin-right: 15px;
+            color: black;
+        }
+
+        .main-content {
+            display: flex;
+            min-height: 350px;
+        }
+
+        article {
+            width: 75%;
+            padding: 15px;
+            background-color: white;
+            border: 1px solid black;
+        }
+
+        section {
+            margin: 10px 0;
+            padding: 15px;
+            background-color: bisque;
+            border: 1px solid gray;
+        }
+
+        aside {
+            width: 25%;
+            padding: 15px;
+            background-color: beige;
+            border: 1px solid black;
+        }
+
+        footer {
+            padding: 15px;
+            text-align: center;
+            background-color: lightgray;
+            border: 1px solid black;
+        }
+
+        @media (max-width: 600px) {
+            .main-content {
+                display: block;
+            }
+
+            article,
+            aside {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <img src="mobil.jpg" alt="Gambar mobil" width="120">
+            <b>Website Sederhana</b>
+        </header>
+
+        <nav>
+            <a href="#">Beranda</a>
+            <a href="#">Artikel</a>
+            <a href="#">Kontak</a>
+        </nav>
+
+        <div class="main-content">
+            <article>
+                <h2>Artikel Utama</h2>
+                <p>Ini adalah contoh isi konten utama pada halaman web.</p>
+
+                <section>
+                    <h3>Bagian 1</h3>
+                    <p>Contoh section pertama.</p>
+                </section>
+
+                <section>
+                    <h3>Bagian 2</h3>
+                    <p>Contoh section kedua.</p>
+                </section>
+
+                <section>
+                    <h3>Bagian 3</h3>
+                    <p>Contoh section ketiga.</p>
+                </section>
+            </article>
+
+            <aside>
+                <h3>Sidebar</h3>
+                <p>Informasi tambahan dapat ditulis di sini.</p>
+            </aside>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Praktikum Desain UI/UX</p>
+        </footer>
+    </div>
+</body>
+</html>

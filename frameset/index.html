@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frameset Example</title>
+</head>
+
+<frameset rows="105, *, 52" frameborder="0" border="0" framespacing="0">
+    <!-- header -->
+    <frame src="header.html" name="headerframe">
+
+        <!-- sidebar & content -->
+    <frameset cols="25%, 75%">
+        <frame src="sidebar.html" name="menuframe">
+        <frame src="main.html" name="showframe">
+    </frameset>
+        <!-- footer -->
+    <frame src="footer.html" name="footerframe">
+</frameset>
+
+</html>
