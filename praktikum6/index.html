@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengolah Nilai Mahasiswa</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 32px 16px;
+            background: #f2f4f7;
+            color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 24px;
+            background: white;
+            border: 1px solid #d5d9df;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #174b78;
+            font-size: 26px;
+        }
+
+        p {
+            line-height: 1.5;
+        }
+
+        .form-row {
+            margin: 16px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #aeb6c1;
+            border-radius: 3px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 3px;
+            background: #174b78;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #103958;
+        }
+
+        #hasil {
+            margin-top: 20px;
+            padding: 14px;
+            border: 1px solid #d5d9df;
+            background: #f8f9fa;
+        }
+
+        #hasil[hidden] {
+            display: none;
+        }
+
+        #status {
+            font-weight: bold;
+        }
+
+        #status.lulus {
+            color: #24723a;
+        }
+
+        #status.tidak-lulus {
+            color: #a12c2c;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 10px;
+            }
+
+            main {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Pengolah Nilai Mahasiswa</h1>
+        <p>Masukkan nilai tugas, UTS, dan UAS untuk menghitung nilai akhir.</p>
+
+        <form id="formNilai">
+            <div class="form-row">
+                <label for="nama">Nama mahasiswa</label>
+                <input id="nama" name="nama" type="text" value="Muhammad Reifan Hardiansyah" required>
+            </div>
+            <div class="form-row">
+                <label for="tugas">Nilai tugas</label>
+                <input id="tugas" name="tugas" type="number" min="0" max="100" value="80" required>
+            </div>
+            <div class="form-row">
+                <label for="uts">Nilai UTS</label>
+                <input id="uts" name="uts" type="number" min="0" max="100" value="70" required>
+            </div>
+            <div class="form-row">
+                <label for="uas">Nilai UAS</label>
+                <input id="uas" name="uas" type="number" min="0" max="100" value="90" required>
+            </div>
+            <button type="submit">Hitung nilai</button>
+        </form>
+
+        <section id="hasil" aria-live="polite">
+            <h2>Hasil perhitungan</h2>
+            <p>Nama: <span id="hasilNama"></span></p>
+            <p>Nilai akhir: <span id="nilaiAkhir"></span></p>
+            <p>Status: <span id="status"></span></p>
+        </section>
+    </main>
+
+    <script>
+        const namaPraktikan = "Muhammad Reifan Hardiansyah";
+        const nim = "0110226165";
+        const mahasiswaAktif = true;
+
+        console.log("Nama praktikan:", namaPraktikan);
+        console.log("NIM:", nim);
+        console.log("Status aktif:", mahasiswaAktif);
+        console.log("Tipe NIM:", typeof nim);
+
+        function tentukanKategori(nilai) {
+            if (nilai >= 85) {
+                return "A";
+            } else if (nilai >= 70) {
+                return "B";
+            } else if (nilai >= 60) {
+                return "C";
+            } else {
+                return "D";
+            }
+        }
+
+        function hitungDiskon(harga, persen) {
+            return harga - (harga * persen / 100);
+        }
+
+        for (let i = 1; i <= 3; i++) {
+            const harga = i * 10000;
+            const hargaSetelahDiskon = hitungDiskon(harga, 10);
+            console.log("Barang", i, "harga:", harga, "setelah diskon:", hargaSetelahDiskon);
+        }
+
+        document.getElementById("formNilai").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const nama = document.getElementById("nama").value.trim();
+            const nilaiTugas = Number(document.getElementById("tugas").value);
+            const nilaiUTS = Number(document.getElementById("uts").value);
+            const nilaiUAS = Number(document.getElementById("uas").value);
+            const nilaiAkhir = nilaiTugas * 0.30 + nilaiUTS * 0.30 + nilaiUAS * 0.40;
+            const lulus = nilaiAkhir >= 60;
+            const status = document.getElementById("status");
+
+            document.getElementById("hasilNama").textContent = nama;
+            document.getElementById("nilaiAkhir").textContent = nilaiAkhir.toFixed(2);
+            status.textContent = lulus ? "LULUS" : "TIDAK LULUS";
+            status.className = lulus ? "lulus" : "tidak-lulus";
+
+            console.log("Nilai akhir:", nilaiAkhir);
+            console.log("Kategori:", tentukanKategori(nilaiAkhir));
+            console.log("Lulus:", lulus);
+        });
+
+        document.getElementById("formNilai").requestSubmit();
+    </script>
+</body>
+</html>
