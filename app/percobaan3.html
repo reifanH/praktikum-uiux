@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 3 | DOM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">JS</span> Praktikum Modul 7</div>
+    <a href="index.html">Kembali ke daftar</a>
+  </header>
+  <main class="page">
+    <div class="breadcrumb">Percobaan 3 / Document Object Model</div>
+    <div class="heading-row"><div><span class="eyebrow">Manipulasi DOM</span><h1>Ubah Tampilan Halaman</h1></div></div>
+    <section class="demo-panel">
+      <div>
+        <h2 id="judul">Selamat datang</h2>
+        <p id="deskripsi" class="subtitle">Tekan tombol untuk mengubah teks dan warna judul.</p>
+        <button id="ubah" type="button">Ubah tampilan</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    function ubahTampilan() {
+      const judul = document.getElementById("judul");
+      judul.textContent = "Belajar JavaScript DOM";
+      judul.style.color = "#3159a6";
+      document.getElementById("deskripsi").textContent = "Elemen berhasil diperbarui menggunakan JavaScript.";
+    }
+    document.getElementById("ubah").addEventListener("click", ubahTampilan);
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 2 | Parameter dan Return</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">JS</span> Praktikum Modul 7</div>
+    <a href="index.html">Kembali ke daftar</a>
+  </header>
+  <main class="page">
+    <div class="breadcrumb">Percobaan 2 / Parameter dan Return</div>
+    <div class="heading-row"><div><span class="eyebrow">Perhitungan function</span><h1>Luas Persegi Panjang</h1></div></div>
+    <section class="demo-panel">
+      <div>
+        <div class="form-grid">
+          <div><label for="panjang">Panjang</label><input id="panjang" type="number" value="8"></div>
+          <div><label for="lebar">Lebar</label><input id="lebar" type="number" value="5"></div>
+        </div>
+        <div id="hasil" class="result-box">Luas: 40 cm²</div>
+        <button id="hitung" type="button">Hitung luas</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    function hitungLuas(panjang, lebar) {
+      return panjang * lebar;
+    }
+    function tampilkanHasil() {
+      const panjang = Number(document.getElementById("panjang").value);
+      const lebar = Number(document.getElementById("lebar").value);
+      const hasil = document.getElementById("hasil");
+      if (panjang <= 0 || lebar <= 0) {
+        hasil.textContent = "Masukkan ukuran yang valid";
+        return;
+      }
+      hasil.textContent = "Luas: " + hitungLuas(panjang, lebar) + " cm²";
+    }
+    document.getElementById("hitung").addEventListener("click", tampilkanHasil);
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 5 | Tambah dan Hapus</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">JS</span> Praktikum Modul 7</div>
+    <a href="index.html">Kembali ke daftar</a>
+  </header>
+  <main class="page">
+    <div class="breadcrumb">Percobaan 5 / Elemen Dinamis</div>
+    <div class="heading-row"><div><span class="eyebrow">Create dan remove</span><h1>Daftar Nama</h1></div></div>
+    <section class="card form-card">
+      <label for="nama">Nama mahasiswa</label>
+      <div class="actions" style="margin-top:0">
+        <input id="nama" type="text" placeholder="Masukkan nama" autocomplete="off">
+        <button id="tambah" type="button">Tambahkan</button>
+      </div>
+      <div id="pesan" class="status">Belum ada nama dalam daftar.</div>
+      <ul id="daftar"></ul>
+    </section>
+  </main>
+  <script>
+    const input = document.getElementById("nama");
+    const daftar = document.getElementById("daftar");
+    const pesan = document.getElementById("pesan");
+
+    function perbaruiPesan() {
+      pesan.textContent = daftar.children.length
+        ? daftar.children.length + " nama dalam daftar."
+        : "Belum ada nama dalam daftar.";
+    }
+
+    function tambahNama() {
+      const nama = input.value.trim();
+      if (!nama) {
+        pesan.textContent = "Nama tidak boleh kosong.";
+        pesan.className = "status error";
+        input.focus();
+        return;
+      }
+      const item = document.createElement("li");
+      const teks = document.createElement("span");
+      teks.textContent = nama;
+      const hapus = document.createElement("button");
+      hapus.textContent = "Hapus";
+      hapus.className = "danger";
+      hapus.addEventListener("click", () => {
+        item.remove();
+        pesan.className = "status";
+        perbaruiPesan();
+      });
+      item.append(teks, hapus);
+      daftar.appendChild(item);
+      input.value = "";
+      input.focus();
+      pesan.className = "status success";
+      perbaruiPesan();
+    }
+
+    document.getElementById("tambah").addEventListener("click", tambahNama);
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") tambahNama();
+    });
+  </script>
+</body>
+</html>

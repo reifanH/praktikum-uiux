@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 4 | Input Event</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">JS</span> Praktikum Modul 7</div>
+    <a href="index.html">Kembali ke daftar</a>
+  </header>
+  <main class="page">
+    <div class="breadcrumb">Percobaan 4 / Input dan Event</div>
+    <div class="heading-row"><div><span class="eyebrow">Event input</span><h1>Pesan Sapaan</h1></div></div>
+    <section class="card form-card">
+      <label for="nama">Nama pengguna</label>
+      <input id="nama" type="text" placeholder="Ketik nama Anda" autocomplete="off">
+      <div id="pesan" class="status">Silakan isi nama.</div>
+    </section>
+  </main>
+  <script>
+    const inputNama = document.querySelector("#nama");
+    const pesan = document.querySelector("#pesan");
+
+    function tampilkanPesan() {
+      const nama = inputNama.value.trim();
+      if (!nama) {
+        pesan.textContent = "Silakan isi nama.";
+        pesan.className = "status";
+      } else {
+        pesan.textContent = "Halo, " + nama + "! Selamat belajar JavaScript.";
+        pesan.className = "status success";
+      }
+    }
+    inputNama.addEventListener("input", tampilkanPesan);
+  </script>
+</body>
+</html>

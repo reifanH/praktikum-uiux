@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praktikum Mandiri | Penilaian Mahasiswa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">JS</span> Praktikum Modul 7</div>
+    <a href="index.html">Kembali ke daftar</a>
+  </header>
+  <main class="page">
+    <div class="breadcrumb">Praktikum Mandiri / Penilaian Mahasiswa</div>
+    <div class="heading-row">
+      <div><span class="eyebrow">Aplikasi sederhana</span><h1>Form Penilaian Mahasiswa</h1></div>
+    </div>
+    <div class="result-grid">
+      <section class="card">
+        <label for="nama">Nama mahasiswa</label>
+        <input id="nama" type="text" placeholder="Contoh: Muhammad Reifan" autocomplete="off">
+        <div style="margin-top:16px">
+          <label for="nilai">Nilai mahasiswa</label>
+          <input id="nilai" type="number" min="0" max="100" placeholder="0 - 100">
+        </div>
+        <div class="actions">
+          <button id="proses" type="button">Proses nilai</button>
+          <button id="reset" type="button" class="secondary">Reset</button>
+        </div>
+        <div id="pesan" class="status">Lengkapi data untuk memulai penilaian.</div>
+      </section>
+      <section class="card">
+        <h2>Hasil Penilaian</h2>
+        <table>
+          <thead><tr><th>Nama</th><th>Nilai</th><th>Status</th></tr></thead>
+          <tbody id="hasil"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <script>
+    const namaInput = document.getElementById("nama");
+    const nilaiInput = document.getElementById("nilai");
+    const pesan = document.getElementById("pesan");
+    const hasil = document.getElementById("hasil");
+
+    function cekKelulusan(nilai) {
+      return nilai >= 60 ? "Lulus" : "Tidak Lulus";
+    }
+
+    document.getElementById("proses").addEventListener("click", function () {
+      const nama = namaInput.value.trim();
+      const nilaiText = nilaiInput.value.trim();
+      const nilai = Number(nilaiText);
+
+      if (!nama) {
+        pesan.textContent = "Nama mahasiswa tidak boleh kosong.";
+        pesan.className = "status error";
+        namaInput.focus();
+        return;
+      }
+      if (nilaiText === "" || !Number.isFinite(nilai) || nilai < 0 || nilai > 100) {
+        pesan.textContent = "Nilai harus berupa angka dalam rentang 0 sampai 100.";
+        pesan.className = "status error";
+        nilaiInput.focus();
+        return;
+      }
+
+      const status = cekKelulusan(nilai);
+      const baris = document.createElement("tr");
+      baris.innerHTML =
+        "<td>" + nama + "</td><td>" + nilai + "</td><td>" + status + "</td>";
+      hasil.appendChild(baris);
+      pesan.textContent = nama + " berhasil diproses: " + status + ".";
+      pesan.className = "status success";
+      namaInput.value = "";
+      nilaiInput.value = "";
+      namaInput.focus();
+    });
+
+    document.getElementById("reset").addEventListener("click", function () {
+      hasil.innerHTML = "";
+      namaInput.value = "";
+      nilaiInput.value = "";
+      pesan.textContent = "Daftar hasil telah dibersihkan.";
+      pesan.className = "status";
+    });
+  </script>
+</body>
+</html>
