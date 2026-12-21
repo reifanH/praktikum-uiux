@@ -73,7 +73,9 @@ def add_numbered(items):
         p.add_run(item)
 
 def add_screenshot(filename, caption, width=6.4):
-    path = SHOTS / filename
+    path = ROOT / filename
+    if not path.exists():
+        path = SHOTS / filename
     if path.exists():
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -152,10 +154,15 @@ doc.add_page_break()
 # D
 heading("D. Laporan Praktikum")
 subheading("1. Tangkap Layar Skrip")
-add_screenshot("index.png", "Gambar 1. Halaman utama navigasi praktikum")
-add_screenshot("percobaan1.png", "Gambar 2. Struktur skrip Function pada percobaan pertama")
-add_screenshot("percobaan2.png", "Gambar 3. Skrip dan tampilan perhitungan luas")
-add_screenshot("percobaan3.png", "Gambar 4. Manipulasi elemen melalui DOM")
+script_shots = [
+    ("Screenshot 2026-12-22 000047.png", "Gambar 1. Skrip Percobaan 1 - Function"),
+    ("Screenshot 2026-12-22 000107.png", "Gambar 2. Skrip Percobaan 2 - Parameter dan Return"),
+    ("Screenshot 2026-12-22 000123.png", "Gambar 3. Skrip Percobaan 3 - Manipulasi DOM"),
+    ("Screenshot 2026-12-22 000140.png", "Gambar 4. Skrip Percobaan 4 - Event Input"),
+    ("Screenshot 2026-12-22 000205.png", "Gambar 5. Skrip Percobaan 5 - Tambah dan Hapus Elemen"),
+]
+for filename, caption in script_shots:
+    add_screenshot(filename, caption, width=6.4)
 
 subheading("2. Tangkap Layar Hasil Tampilan Web")
 add_screenshot("percobaan4.png", "Gambar 5. Hasil perubahan pesan pada event input")
@@ -266,12 +273,13 @@ story.append(PageBreak())
 story.append(Paragraph("D. Laporan Praktikum", styles["Section"]))
 story.append(Paragraph("1. Tangkap Layar Skrip", styles["Sub"]))
 for file, caption in [
-    ("index.png", "Gambar 1. Halaman utama navigasi praktikum"),
-    ("percobaan1.png", "Gambar 2. Percobaan Function"),
-    ("percobaan2.png", "Gambar 3. Percobaan Parameter dan Return"),
-    ("percobaan3.png", "Gambar 4. Percobaan Manipulasi DOM"),
+    ("Screenshot 2026-12-22 000047.png", "Gambar 1. Skrip Percobaan 1 - Function"),
+    ("Screenshot 2026-12-22 000107.png", "Gambar 2. Skrip Percobaan 2 - Parameter dan Return"),
+    ("Screenshot 2026-12-22 000123.png", "Gambar 3. Skrip Percobaan 3 - Manipulasi DOM"),
+    ("Screenshot 2026-12-22 000140.png", "Gambar 4. Skrip Percobaan 4 - Event Input"),
+    ("Screenshot 2026-12-22 000205.png", "Gambar 5. Skrip Percobaan 5 - Tambah dan Hapus Elemen"),
 ]:
-    path = SHOTS / file
+    path = ROOT / file
     if path.exists():
         story.append(Image(str(path), width=470, height=265))
         story.append(Paragraph(caption, ParagraphStyle(name="Cap", parent=body, alignment=TA_CENTER, fontSize=8)))
